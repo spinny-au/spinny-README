@@ -4,7 +4,7 @@
 
 Spinny is an AI operating system you install once and own forever. It runs local models via Ollama, plugs in cloud APIs with your own keys, and ships with live blockchain intelligence out of the box.
 
-[**→ Try the live demo**](https://spinny.vercel.app) · [**Install in 60 seconds**](#install)
+[**→ Try the live demo**](https://spinny-au.vercel.app) · [**Install in 60 seconds**](#install)
 
 ---
 
