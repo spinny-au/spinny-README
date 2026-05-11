@@ -153,4 +153,4 @@ Issues and PRs welcome. For major features, open an issue first to align on dire
 
 ---
 
-*Built by humans and their AI collaborators.*
+*Built by techDaDa and AI collaborators.*
