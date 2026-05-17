@@ -1,156 +1,78 @@
-# Spinny — Self-Hosted AI OS
+# Spinny
 
-**Your own AI. On your own hardware. No cloud, no subscriptions, no data leaving your machine.**
+**Your personal AI — on your account, on your hardware, or both.**
 
-Spinny is an AI operating system you install once and own forever. It runs local models via Ollama, plugs in cloud APIs with your own keys, and ships with live blockchain intelligence out of the box.
-
-[**→ Try the live demo**](https://spinny-au.vercel.app) · [**Install in 60 seconds**](#install)
+Spinny runs at [spinny.au](https://spinny.au). Sign in with Google and you're ready. No installation required to get started.
 
 ---
 
-## What makes it different
+## How it works
 
-| | ChatGPT / Claude.ai | Spinny |
+Spinny has two parts that work together:
+
+**spinny.au** — the web platform. Handles your account, identity, and intelligent routing. Access it from any browser.
+
+**spinny-local-minimal** — an optional local companion that runs on your own machine. Once paired, your local node handles AI inference privately using a model downloaded through spinny.au. Your data never leaves your device.
+
+You can use Spinny entirely through the web, or add a local node for privacy and offline capability. Both modes use the same account.
+
+---
+
+## Get started
+
+**Web only (instant):**
+1. Go to [spinny.au](https://spinny.au)
+2. Sign in with Google
+3. Start chatting
+
+**With a local node:**
+1. Sign in at [spinny.au](https://spinny.au)
+2. Go to Settings → Local Node → Download installer
+3. Run the installer — it pairs automatically with your account
+4. Your local model downloads in the background
+
+---
+
+## Privacy
+
+- Local node data is encrypted on your machine using AES-256-GCM
+- Your encryption key is stored in your OS secure storage (Windows DPAPI / macOS Keychain / Linux Secret Service) — not on our servers
+- spinny.au is used for identity and routing only — it never holds your raw conversation data
+- You can revoke any local node from your account dashboard at any time
+
+---
+
+## Multiple nodes
+
+One spinny.au account can pair with multiple local nodes — home desktop, work laptop, a home server. Each node runs its own model. Spinny routes tasks to the best available node automatically.
+
+---
+
+## Local node requirements
+
+| | Minimum | Recommended |
 |---|---|---|
-| Your data | Sent to OpenAI/Anthropic | Never leaves your machine |
-| Cost | $20–200/month | One-time hardware |
-| Model choice | Locked to their model | Ollama + any cloud API |
-| Blockchain data | None | Live ETH, BTC, DeFi, wallets |
-| Runs offline | No | Yes |
+| OS | Windows 10, macOS 12, Ubuntu 22.04 | Windows 11 / macOS 14 / Ubuntu 24.04 |
+| RAM | 8 GB | 16 GB |
+| Disk | 10 GB free | 30 GB free |
+| GPU | Not required | NVIDIA (faster inference) |
 
 ---
 
-## Live blockchain intelligence
+## Repositories
 
-Ask Spinny anything on-chain — it fetches real data, not training-set memory:
-
-```
-"What's the ETH gas price right now?"
-"Show me the best DeFi yields over 10% APY"
-"Screen this wallet for risk: 0x..."
-"What's Bitcoin's current price?"
-"Top DeFi protocols by TVL"
-"Is this contract safe to interact with?"
-```
-
-Supports **20+ chains** including Ethereum, Polygon, BSC, Arbitrum, Optimism, Avalanche, Base, Bitcoin, Solana, and more.
-
-Powered by public RPCs (no API keys needed to start) with optional upgrades to private nodes.
-
----
-
-## Core capabilities
-
-- **Multi-model AI** — Ollama (local, private) + OpenAI, Anthropic, xAI, Google (BYOK)
-- **Live blockchain data** — gas, prices, balances, DeFi yields, NFT floors, wallet forensics
-- **Code & Git agents** — write code, manage repos, run shell commands
-- **Persistent memory** — Spinny remembers things about you across sessions
-- **Multi-agent** — Claude, Gemini, and Codex collaborate on the same codebase
-- **Web UI** — clean chat interface, no terminal required for daily use
-
----
-
-## Install
-
-> Requires: Ubuntu 22.04+ · 8 GB RAM minimum · 20 GB disk
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/foreverDaDa/spinny/main/setup.sh | bash
-```
-
-That's it. The installer:
-1. Installs Docker, Ollama, and dependencies
-2. Pulls a default local model
-3. Starts Spinny on port 8080
-4. Generates your admin token
-
-Open `http://localhost:8080` and start chatting.
-
----
-
-## Configuration
-
-All config lives in `~/.spinny/.env`. Key variables:
-
-```bash
-# Use your own cloud API keys (optional — local models work without these)
-OPENAI_API_KEY=sk-...
-ANTHROPIC_API_KEY=sk-ant-...
-XAI_API_KEY=xai-...
-
-# Blockchain RPC (public endpoints work by default, private = faster)
-ETH_RPC_URL=https://your-node.example.com
-```
-
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────┐
-│                  Spinny Home                     │
-│  FastAPI backend · React UI · Tool loop          │
-│                                                  │
-│  ┌──────────┐  ┌──────────┐  ┌───────────────┐  │
-│  │  Models  │  │  Tools   │  │  Blockchain   │  │
-│  │  Ollama  │  │  Git     │  │  20+ chains   │  │
-│  │  OpenAI  │  │  Shell   │  │  DeFi/NFT     │  │
-│  │  Claude  │  │  Memory  │  │  Forensics    │  │
-│  └──────────┘  └──────────┘  └───────────────┘  │
-└─────────────────────────────────────────────────┘
-```
-
----
-
-## Sub-repositories
-
-Spinny is modular. Core intelligence packages:
-
-| Repo | Purpose |
-|------|---------|
-| `spinny-chain-adapters` | Multi-chain RPC adapter (20 chains) |
-| `spinny-token-analyzer` | Token prices, trending, search |
-| `spinny-defi-intelligence` | DeFi protocols, yield pools, TVL |
-| `spinny-onchain-forensics` | Wallet risk screening, hop tracing |
-| `spinny-mev-shield` | MEV/sandwich detection, safe RPCs |
-| `spinny-orchestration` | Multi-agent task orchestration |
-| `spinny-soul` | Personality, memory, long-term context |
-| `spinny-byok` | Bring-your-own-key vault |
-
----
-
-## Self-hosting on a VPS
-
-Spinny runs fine on a $5–20/month VPS (4 GB RAM for cloud-only, 8+ GB for local models).
-
-```bash
-ssh user@your-vps
-curl -fsSL https://raw.githubusercontent.com/foreverDaDa/spinny/main/setup.sh | bash
-```
-
-Then point your domain or use the IP directly. Firewall: open port 8080 (or put Nginx in front).
-
----
-
-## Requirements
-
-- **OS**: Ubuntu 22.04 / 24.04 (Debian 12 also works)
-- **RAM**: 8 GB minimum (16 GB recommended for local 7B models)
-- **Disk**: 20 GB minimum (50 GB+ for multiple models)
-- **CPU**: Any x86-64; GPU optional but accelerates local inference
+| Repo | Description | Visibility |
+|---|---|---|
+| [spinny-README](https://github.com/foreverdada6126/spinny-README) | This document — canonical public reference | Public |
+| [spinny-local-minimal](https://github.com/foreverdada6126/spinny-local-minimal) | Local node installer and relay | Public |
 
 ---
 
 ## License
 
-MIT for the core platform. Blockchain intelligence packages are open source.
+spinny-local-minimal is open source (MIT).
+spinny.au platform is proprietary.
 
 ---
 
-## Contributing
-
-Issues and PRs welcome. For major features, open an issue first to align on direction.
-
----
-
-*Built by techDaDa and AI collaborators.*
+*Built in Australia.*
