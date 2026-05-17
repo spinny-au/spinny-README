@@ -63,8 +63,8 @@ One spinny.au account can pair with multiple local nodes — home desktop, work 
 
 | Repo | Description | Visibility |
 |---|---|---|
-| [spinny-README](https://github.com/foreverdada6126/spinny-README) | This document — canonical public reference | Public |
-| [spinny-local-minimal](https://github.com/foreverdada6126/spinny-local-minimal) | Local node installer and relay | Public |
+| [spinny-README](https://github.com/spinny-au/spinny-README) | This document — canonical public reference | Public |
+| [spinny-local-minimal](https://github.com/spinny-au/spinny-local-minimal) | Local node installer and relay | Public |
 
 ---
 
